@@ -1,6 +1,6 @@
 # AI That Explains Itself
 
-**Project 01 — Briana Heredia, Creative AI Technologist**
+**Project 01 — Briana Heredia, GRC & Cybersecurity**
 
 A reading tool for everyday people who use AI. AI answers arrive fluent, confident and complete, which makes them easy to trust and hard to question. This site teaches people to look underneath an answer through four lenses:
 
