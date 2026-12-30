@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Register — Briana Heredia</title>
+<meta name="description" content="Case study: a risk register for a made-up dental office, with 12 risks scored by likelihood and impact, controls for each, and a map to the NIST Cybersecurity Framework 2.0.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23111%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Helvetica%20Neue%2CHelvetica%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2236%22%20letter-spacing%3D%22-2.5%22%20fill%3D%22%23fff%22%3Eb/h%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .rr-heat { grid-column: 4 / 11; display: grid; grid-template-columns: 2.2em repeat(5, 1fr); gap: 4px; margin-bottom: clamp(24px, 4vw, 48px); position: relative; padding-left: 1.6em; }
+  .rr-c { min-height: 64px; padding: 6px; font-size: 13px; font-weight: 700; line-height: 1.35; border: 1px solid var(--ink); }
+  .rr-l { background: var(--paper); }
+  .rr-m { background: #cfcfcf; }
+  .rr-h { background: var(--ink); color: var(--paper); }
+  .rr-ax { font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .rr-ylab { position: absolute; left: 0; top: 50%; transform: rotate(-90deg) translateX(-50%); transform-origin: left top; font-size: 12px; white-space: nowrap; }
+  .rr-xlab { grid-column: 2 / 7; text-align: center; font-size: 12px; }
+  .rr-cap { grid-column: 1 / 7; position: static; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .rr-wrap { grid-column: 1 / 13; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 3px solid var(--ink); }
+  .rr-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .rr-table th, .rr-table td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--ink); }
+  .rr-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .rr-table td.n { text-align: right; padding-right: 14px; }
+  .rr-table td:nth-child(2) { width: 24%; }
+  .rr-table td:nth-child(8) { width: 28%; }
+  .rr-asset { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .rr-note { grid-column: 1 / 13; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 860px) { .rr-heat { grid-column: 1 / 13; } .rr-c { min-height: 52px; font-size: 11px; padding: 4px; } }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Main" class="site-nav" id="site-nav">
+  <a class="brand" href="/"><strong>Briana Heredia</strong><span class="nav-sub"> — GRC &amp; Cybersecurity</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+  <ul id="nav-list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/leadership/">Leadership</a></li>
+    <li><a href="/business/">Business</a></li>
+    <li><a href="/technology/">Technology</a></li>
+    <li><a href="/career/">Career</a></li>
+    <li><a href="/wellness/">Wellness</a></li>
+    <li><a href="/projects/" aria-current="page">Projects</a></li>
+    <li><a href="/resume/">Résumé</a></li>
+    <li><a href="/plain-words/">Plain Words</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="page-head hero grid">
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="20" y1="0" x2="56" y2="100"/><line x1="70" y1="0" x2="100" y2="64"/>
+  </svg>
+  <p class="kicker">Case study · Project 08 · A practice risk assessment for a made-up dental office.</p>
+  <h1 class="giant" aria-label="Risk Register" style="font-size:min(var(--giant), calc(72vw / 5.6))"><span aria-hidden="true">Risk</span><span aria-hidden="true">Register</span></h1>
+  <p class="lede">A risk register for Maple Street Dental, a made-up 12-person dental office. It lists what could go wrong, scores each risk, and sets out the controls that bring it down, mapped to the NIST Cybersecurity Framework 2.0.</p>
+</header>
+
+<section class="grid block part" aria-labelledby="rr-glance">
+  <h2 class="sr-only" id="rr-glance">At a glance</h2>
+  <div class="stats">
+    <p class="stat"><b>12</b><span>risks assessed, from phishing to a vendor data breach</span></p>
+    <p class="stat"><b>2</b><span>High risks before controls: phishing and ransomware</span></p>
+    <p class="stat"><b>0</b><span>High risks left once the controls are in place</span></p>
+  </div>
+  <div style="grid-column:1/13" class="btn-row">
+    <a class="btn solid" href="#rr-table-title">See the full register</a>
+    <a class="btn" href="/projects/#risk-register">Back to all projects</a>
+  </div>
+</section>
+
+<section class="grid block part" aria-labelledby="rr-over">
+  <p class="sec-label">01 — Overview</p>
+  <h2 class="part-title" id="rr-over">The office</h2>
+  <article class="entry story">
+    <p class="when">The scenario</p>
+    <h3>A small practice with a lot to protect</h3>
+    <div class="body">
+<p>Maple Street Dental is made up for practice. It is not a real business.</p>
+<ul><li>12 staff: 3 dentists, 4 hygienists, 3 front desk staff, an office manager and a part-time billing specialist.</li><li>Patient records live in cloud-based practice software, reached from 3 front desk PCs and 2 laptops.</li><li>Payments go through a card terminal at the front desk.</li><li>Staff Wi-Fi, plus a guest Wi-Fi for the waiting room.</li><li>An outside IT vendor looks after the computers and runs nightly cloud backups.</li></ul>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Why a dental office</p>
+    <h3>Real rules, no security team</h3>
+    <div class="body">
+<p>A small clinic handles health information, so <a href="/plain-words/#hipaa">HIPAA</a> applies, and it takes card payments, so <a href="/plain-words/#pci-dss">PCI DSS</a> applies too. It has no security staff of its own and leans on an outside vendor. That mix is common, and it makes the trade-offs easy to see.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">The method</p>
+    <h3>Five steps</h3>
+    <div class="body">
+<ol><li>Describe the office and the systems it relies on.</li><li>List what could go wrong with each one.</li><li>Score every risk for likelihood and impact, from 1 to 5. Likelihood × impact gives the score: 15 or more is High, 8 to 14 is Medium, under 8 is Low.</li><li>Choose a treatment (reduce, transfer, avoid or accept), write the controls, and match each risk to a <a href="/plain-words/#nist-csf">NIST CSF 2.0</a> function.</li><li>Rate the <a href="/plain-words/#residual-risk">residual risk</a>: what is left once the controls are in place.</li></ol>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="rr-map">
+  <p class="sec-label">02 — The risks</p>
+  <h2 class="part-title" id="rr-map">Where the risk sits</h2>
+    <div class="rr-heat" role="img" aria-label="Heat map of the 12 risks by likelihood and impact before controls. High: R-01 phishing (likelihood 4, impact 4) and R-03 ransomware (3, 5). Every other risk is Medium, scoring 8 to 12.">
+    <span class="rr-ylab" aria-hidden="true">Impact →</span>
+    <span class="rr-ax" aria-hidden="true">5</span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-m" aria-hidden="true"><span style="white-space:nowrap">R-02</span> <span style="white-space:nowrap">R-04</span> <span style="white-space:nowrap">R-08</span></span>
+    <span class="rr-c rr-h" aria-hidden="true"><span style="white-space:nowrap">R-03</span></span>
+    <span class="rr-c rr-h" aria-hidden="true"></span>
+    <span class="rr-c rr-h" aria-hidden="true"></span>
+    <span class="rr-ax" aria-hidden="true">4</span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-m" aria-hidden="true"><span style="white-space:nowrap">R-06</span> <span style="white-space:nowrap">R-07</span></span>
+    <span class="rr-c rr-m" aria-hidden="true"><span style="white-space:nowrap">R-05</span> <span style="white-space:nowrap">R-09</span> <span style="white-space:nowrap">R-11</span> <span style="white-space:nowrap">R-12</span></span>
+    <span class="rr-c rr-h" aria-hidden="true"><span style="white-space:nowrap">R-01</span></span>
+    <span class="rr-c rr-h" aria-hidden="true"></span>
+    <span class="rr-ax" aria-hidden="true">3</span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-m" aria-hidden="true"><span style="white-space:nowrap">R-10</span></span>
+    <span class="rr-c rr-m" aria-hidden="true"></span>
+    <span class="rr-c rr-h" aria-hidden="true"></span>
+    <span class="rr-ax" aria-hidden="true">2</span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-m" aria-hidden="true"></span>
+    <span class="rr-c rr-m" aria-hidden="true"></span>
+    <span class="rr-ax" aria-hidden="true">1</span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span class="rr-c rr-l" aria-hidden="true"></span>
+    <span aria-hidden="true"></span><span class="rr-ax" aria-hidden="true">1</span><span class="rr-ax" aria-hidden="true">2</span><span class="rr-ax" aria-hidden="true">3</span><span class="rr-ax" aria-hidden="true">4</span><span class="rr-ax" aria-hidden="true">5</span>
+    <span class="rr-xlab" aria-hidden="true">Likelihood →</span>
+    <span class="figcap rr-cap" aria-hidden="true">Fig. 1 — Each risk placed by likelihood and impact, before controls. Darker is higher.</span>
+    </div>
+  <article class="entry story">
+    <p class="when">Reading the map</p>
+    <h3>People and accounts lead the list</h3>
+    <div class="body">
+<p>The two High risks are phishing (R-01) and ransomware (R-03). Phishing is the most likely event on the list, and ransomware would stop the office from working at all.</p>
+<p>Most of the Medium risks are about people and access: a former employee who can still sign in, patient information emailed to the wrong person, sign-ins no one is watching. Four risks score a 5 for impact, because each could expose or lock away patient records.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="rr-table-title">
+  <p class="sec-label">03 — The register</p>
+  <h2 class="part-title" id="rr-table-title">All 12 risks</h2>
+  <div class="rr-wrap" tabindex="0" role="region" aria-labelledby="rr-table-title">
+    <table class="rr-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Risk and asset</th><th scope="col">Likelihood</th><th scope="col">Impact</th><th scope="col">Score</th><th scope="col">Rating</th><th scope="col">Treatment</th><th scope="col">Controls</th><th scope="col">NIST CSF</th><th scope="col">Owner</th><th scope="col">Residual</th></tr></thead>
+      <tbody>
+      <tr><th scope="row" style="white-space:nowrap">R-01</th><td>A phishing email tricks a front desk worker into giving up their password<span class="rr-asset">Email and the practice software</span></td><td class="n">4</td><td class="n">4</td><td class="n"><b>16</b></td><td>High</td><td>Reduce</td><td>Turn on MFA for email and the practice software. Phishing training twice a year, with a test email.</td><td>Protect</td><td>Office manager</td><td>Medium</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-02</th><td>A laptop with patient information is stolen from a staff member&#x27;s car<span class="rr-asset">Staff laptops</span></td><td class="n">2</td><td class="n">5</td><td class="n"><b>10</b></td><td>Medium</td><td>Reduce</td><td>Full-disk encryption on every laptop. Screen locks after 5 minutes. No patient files saved on the laptop itself.</td><td>Protect</td><td>IT vendor</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-03</th><td>Ransomware locks the front desk PCs, so the office can&#x27;t see schedules or patient records<span class="rr-asset">Front desk PCs and the practice software</span></td><td class="n">3</td><td class="n">5</td><td class="n"><b>15</b></td><td>High</td><td>Reduce</td><td>Managed antivirus with ransomware protection on every PC. Automatic updates. Backups kept separate from the office network, with a written plan for what to do if ransomware hits.</td><td>Protect</td><td>IT vendor</td><td>Medium</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-04</th><td>The nightly backups fail without anyone noticing, so data can&#x27;t be restored when it&#x27;s needed<span class="rr-asset">Nightly cloud backups</span></td><td class="n">2</td><td class="n">5</td><td class="n"><b>10</b></td><td>Medium</td><td>Reduce</td><td>Alerts when a backup fails. Test a full restore every quarter and record the result.</td><td>Recover</td><td>IT vendor</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-05</th><td>A former employee can still sign in to email or the practice software after they leave<span class="rr-asset">User accounts</span></td><td class="n">3</td><td class="n">4</td><td class="n"><b>12</b></td><td>Medium</td><td>Reduce</td><td>Offboarding checklist: turn off every account the day someone leaves. Review who has access every quarter.</td><td>Protect</td><td>Office manager</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-06</th><td>Guests on the waiting room Wi-Fi can reach the same network as the office computers<span class="rr-asset">Office network and Wi-Fi</span></td><td class="n">2</td><td class="n">4</td><td class="n"><b>8</b></td><td>Medium</td><td>Reduce</td><td>Put guest Wi-Fi on its own separate network. Strong staff Wi-Fi password, changed when staff leave.</td><td>Protect</td><td>IT vendor</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-07</th><td>Someone tampers with the card terminal or adds a card skimmer<span class="rr-asset">Card terminal at the front desk</span></td><td class="n">2</td><td class="n">4</td><td class="n"><b>8</b></td><td>Medium</td><td>Reduce</td><td>Use a terminal from the payment provider that encrypts card data. Check the terminal for tampering every morning, and keep it in staff view.</td><td>Detect</td><td>Office manager</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-08</th><td>The practice software company has a data breach that exposes patient records<span class="rr-asset">Patient records held by the software vendor</span></td><td class="n">2</td><td class="n">5</td><td class="n"><b>10</b></td><td>Medium</td><td>Transfer</td><td>Signed Business Associate Agreement with the vendor, as HIPAA requires. Review the vendor&#x27;s SOC 2 report every year. Cyber insurance that covers vendor breaches.</td><td>Govern</td><td>Office manager</td><td>Medium</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-09</th><td>A staff member emails patient information to the wrong person, or without encryption<span class="rr-asset">Patient information (email)</span></td><td class="n">3</td><td class="n">4</td><td class="n"><b>12</b></td><td>Medium</td><td>Reduce</td><td>Encrypted email for patient information. HIPAA training when staff are hired and every year after. Share only the minimum information needed.</td><td>Protect</td><td>Office manager</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-10</th><td>A power or internet outage stops check-in, scheduling and charting<span class="rr-asset">Internet connection and the practice software</span></td><td class="n">3</td><td class="n">3</td><td class="n"><b>9</b></td><td>Medium</td><td>Reduce</td><td>Battery backup for the front desk. Cellular hotspot as a backup internet connection. Print the next day&#x27;s schedule each evening.</td><td>Recover</td><td>Office manager</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-11</th><td>Computers miss security updates and are left open to known attacks<span class="rr-asset">Front desk PCs and staff laptops</span></td><td class="n">3</td><td class="n">4</td><td class="n"><b>12</b></td><td>Medium</td><td>Reduce</td><td>Turn on automatic updates. IT vendor sends a monthly update report. Replace computers that no longer get security updates.</td><td>Protect</td><td>IT vendor</td><td>Low</td></tr>
+      <tr><th scope="row" style="white-space:nowrap">R-12</th><td>Nobody reviews sign-in activity, so a break-in goes unnoticed for weeks<span class="rr-asset">Email and the practice software</span></td><td class="n">3</td><td class="n">4</td><td class="n"><b>12</b></td><td>Medium</td><td>Reduce</td><td>Turn on alerts for unusual sign-ins, such as a new country or many failed attempts. IT vendor reviews sign-in activity every month.</td><td>Detect</td><td>IT vendor</td><td>Low</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rr-note">Scores are before controls. Residual is the risk left after them. On a small screen, scroll the table sideways.</p>
+</section>
+
+<section class="grid block part" aria-labelledby="rr-first">
+  <p class="sec-label">04 — Priorities</p>
+  <h2 class="part-title" id="rr-first">What to fix first</h2>
+  <article class="entry story">
+    <p class="when">Highest risk</p>
+    <h3>Phishing and ransomware</h3>
+    <div class="body">
+<p>Turn on <a href="/plain-words/#mfa">MFA</a> for email and the practice software, and keep backups separate from the office network. Even with these in place, both stay at Medium, because people can still be fooled and attackers keep changing their methods. Training and a tested recovery plan keep them there.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Quick wins</p>
+    <h3>Cheap fixes that close real gaps</h3>
+    <div class="body">
+<ul><li>An offboarding checklist, so accounts are turned off the day someone leaves (R-05).</li><li>A separate guest Wi-Fi network (R-06).</li><li>Automatic updates on every computer (R-11).</li><li>Alerts for unusual sign-ins (R-12).</li></ul>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Shared with a partner</p>
+    <h3>Risk that can't be removed, only shared</h3>
+    <div class="body">
+<p>The office can't stop its software vendor from being breached (R-08), so that risk is transferred: a signed Business Associate Agreement under HIPAA, a yearly look at the vendor's <a href="/plain-words/#soc-2">SOC 2</a> report, and cyber insurance. It stays at Medium, because a vendor's breach still lands on the office's patients.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="rr-learn">
+  <p class="sec-label">05 — Takeaways</p>
+  <h2 class="part-title" id="rr-learn">What this shows</h2>
+  <div class="takeaway">
+    <h3>Lessons from the register</h3>
+    <ul>
+      <li>For a small office, the biggest risks come from everyday things: email, passwords and accounts that outlive the job.</li>
+      <li>One control often covers several risks. MFA, updates and sign-in alerts each show up more than once.</li>
+      <li>Some risk can only be shared, not removed, which is why vendor agreements and insurance matter.</li>
+      <li>Residual risk is never zero. The goal is to bring each risk down to a level the business accepts, and to write down why.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Briana Heredia · <a href="mailto:bheredia@icstars.org">bheredia@icstars.org</a> · <a href="https://www.linkedin.com/in/brianaheredia/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/b-heredia" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a><br>Imagined by a human. Set on a 12-column grid.</p>
+  <span class="mark" aria-label="BH monogram">b/h</span>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('site-nav');
+  var btn = nav.querySelector('.menu-btn');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
