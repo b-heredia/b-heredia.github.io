@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plain Words — Briana Heredia</title>
-<meta name="description" content="A glossary of AI, code and design terms in plain language, each with an everyday example. Kept by Briana Heredia.">
+<meta name="description" content="A glossary of GRC, security, AI, code and design terms in plain language, each with an everyday example. Kept by Briana Heredia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
@@ -142,7 +142,7 @@
   <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <line x1="20" y1="0" x2="56" y2="100"/><line x1="70" y1="0" x2="100" y2="64"/>
   </svg>
-  <p class="kicker">A glossary of AI, code, UX and design words.</p>
+  <p class="kicker">A glossary of GRC, security, AI, code, UX and design words.</p>
   <h1 class="giant" aria-label="Plain Words"><span aria-hidden="true">Plain</span><span aria-hidden="true">Words</span></h1>
   <p class="intro">I'm learning as I go, and these are the words I've had to look up. Each one is in plain language with an everyday example. If it helps me remember, maybe it helps you learn too.</p>
 </header>
@@ -153,13 +153,14 @@
     <input id="q" class="search" type="search" placeholder="Search a word…" autocomplete="off">
     <div class="chips" role="group" aria-label="Filter by topic">
       <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-cat="grc" aria-pressed="false">GRC</button>
       <button class="chip" type="button" data-cat="ai" aria-pressed="false">AI</button>
       <button class="chip" type="button" data-cat="code" aria-pressed="false">Code</button>
       <button class="chip" type="button" data-cat="tools" aria-pressed="false">Tools</button>
       <button class="chip" type="button" data-cat="design" aria-pressed="false">Design</button>
       <button class="chip" type="button" data-cat="process" aria-pressed="false">Process</button>
     </div>
-    <span class="count" id="count" aria-live="polite">135 words</span>
+    <span class="count" id="count" aria-live="polite">157 words</span>
   </div>
 </div>
 
@@ -297,6 +298,18 @@
     </div>
   </article>
 
+  <article class="entry" id="audit" data-cat="grc">
+    <div class="term"><h2>Audit</h2><span class="cat">GRC</span><span class="aka">IT audit</span></div>
+    <div class="def">
+      <p class="plain">An independent check of whether an organization is actually doing what its rules and controls say it does, backed by evidence.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A health inspector visiting a restaurant. Saying the kitchen is clean isn't enough; they look for themselves.</div>
+        <div><b>In real tech</b>An auditor asks to see proof that every employee finished security training, then picks a sample of names and checks the records.</div>
+      </div>
+      <p class="rel">Related: <a href="#control">Control</a>, <a href="#compliance">Compliance</a>, <a href="#soc-2">SOC 2</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="beta-testing" data-cat="design">
     <div class="term"><h2>Beta testing</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -366,6 +379,18 @@
         <div><b>In real tech</b>Most UX portfolios are built from 2 to 4 case studies. Hiring managers want to see how you think, not just the final screens.</div>
       </div>
       <p class="rel">Related: <a href="#portfolio">Portfolio</a>, <a href="#design-deliverables">Design deliverables</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="cia-triad" data-cat="grc">
+    <div class="term"><h2>CIA triad</h2><span class="cat">GRC</span><span class="aka">Confidentiality, integrity, availability</span></div>
+    <div class="def">
+      <p class="plain">The three goals of information security: keep data private (confidentiality), keep it accurate (integrity) and keep it there when people need it (availability).</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A bank vault. Only the right people get in, nobody secretly swaps the money, and it opens when customers need their cash.</div>
+        <div><b>In real tech</b>Encryption protects confidentiality, backups protect availability, and tracking who changed a record protects integrity.</div>
+      </div>
+      <p class="rel">Related: <a href="#grc">GRC</a>, <a href="#control">Control</a></p>
     </div>
   </article>
 
@@ -501,6 +526,18 @@
     </div>
   </article>
 
+  <article class="entry" id="compliance" data-cat="grc">
+    <div class="term"><h2>Compliance</h2><span class="cat">GRC</span></div>
+    <div class="def">
+      <p class="plain">Following the laws, regulations, contracts and internal rules that apply to an organization, and being able to prove it.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Following the rules of the road, and keeping your license and insurance card in the car in case you're pulled over.</div>
+        <div><b>In real tech</b>A clinic follows HIPAA when it handles patient records. A store that takes credit cards follows PCI DSS.</div>
+      </div>
+      <p class="rel">Related: <a href="#hipaa">HIPAA</a>, <a href="#pci-dss">PCI DSS</a>, <a href="#gdpr">GDPR</a>, <a href="#audit">Audit</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="consistency" data-cat="design">
     <div class="term"><h2>Consistency</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -522,6 +559,18 @@
         <div><b>In real tech</b>A researcher sits with a nurse during a shift to see how she really uses the hospital software.</div>
       </div>
       <p class="rel">Related: <a href="#user-research">User research</a>, <a href="#qualitative-user-research">Qualitative user research</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="control" data-cat="grc">
+    <div class="term"><h2>Control</h2><span class="cat">GRC</span><span class="aka">Security control</span></div>
+    <div class="def">
+      <p class="plain">A safeguard that reduces a risk. Preventive controls stop problems, detective controls spot them, and corrective controls fix them afterward.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A house: a lock prevents, a doorbell camera detects, and a locksmith corrects.</div>
+        <div><b>In real tech</b>Multi-factor authentication is a preventive control. An alert for strange logins is detective. Restoring from a backup is corrective.</div>
+      </div>
+      <p class="rel">Related: <a href="#risk-assessment">Risk assessment</a>, <a href="#residual-risk">Residual risk</a>, <a href="#mfa">MFA</a></p>
     </div>
   </article>
 
@@ -813,6 +862,18 @@
     </div>
   </article>
 
+  <article class="entry" id="gdpr" data-cat="grc">
+    <div class="term"><h2>GDPR</h2><span class="cat">GRC</span><span class="aka">General Data Protection Regulation</span></div>
+    <div class="def">
+      <p class="plain">A European Union law that protects people's personal data and gives them rights over it, like seeing, correcting or deleting what a company holds about them.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Your personal information is yours, and a company is only borrowing it under rules.</div>
+        <div><b>In real tech</b>It can apply to companies outside Europe too, if they handle the personal data of people in the EU. It's why so many sites ask about cookies.</div>
+      </div>
+      <p class="rel">Related: <a href="#compliance">Compliance</a>, <a href="#hipaa">HIPAA</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="gestalt-principles" data-cat="design">
     <div class="term"><h2>Gestalt principles</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -858,6 +919,18 @@
         <div><b>In real tech</b>This site is published with GitHub Pages at b-heredia.github.io.</div>
       </div>
       <p class="rel">Related: <a href="#github">GitHub</a>, <a href="#repository">Repository</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="grc" data-cat="grc">
+    <div class="term"><h2>GRC</h2><span class="cat">GRC</span><span class="aka">Governance, risk and compliance</span></div>
+    <div class="def">
+      <p class="plain">How an organization sets direction and rules (governance), finds and manages what could go wrong (risk), and makes sure it follows laws and standards (compliance).</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Running a household: deciding the house rules, planning for emergencies, and making sure the bills and taxes are handled correctly.</div>
+        <div><b>In real tech</b>GRC teams write security policies, keep a risk register, prepare for audits and check that vendors protect company data.</div>
+      </div>
+      <p class="rel">Related: <a href="#risk-register">Risk register</a>, <a href="#compliance">Compliance</a>, <a href="#policy">Policy</a></p>
     </div>
   </article>
 
@@ -933,6 +1006,18 @@
     </div>
   </article>
 
+  <article class="entry" id="hipaa" data-cat="grc">
+    <div class="term"><h2>HIPAA</h2><span class="cat">GRC</span><span class="aka">Health Insurance Portability and Accountability Act</span></div>
+    <div class="def">
+      <p class="plain">A U.S. law that sets rules for protecting people's health information.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Your doctor's office keeping your chart behind the desk, not left out in the waiting room.</div>
+        <div><b>In real tech</b>Hospitals, clinics, insurers and the companies that work for them must protect patient records. It's why my Chest X-Ray app says it's a student demo, not a medical tool.</div>
+      </div>
+      <p class="rel">Related: <a href="#compliance">Compliance</a>, <a href="#gdpr">GDPR</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="hook" data-cat="code">
     <div class="term"><h2>Hook</h2><span class="cat">Code</span></div>
     <div class="def">
@@ -990,6 +1075,18 @@
         <div><b>In real tech</b>Methods include brainstorming, sketching and Crazy 8s, where you sketch 8 ideas in 8 minutes.</div>
       </div>
       <p class="rel">Related: <a href="#brainstorming">Brainstorming</a>, <a href="#how-might-we">How Might We</a>, <a href="#design-thinking">Design thinking</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="incident-response" data-cat="grc">
+    <div class="term"><h2>Incident response</h2><span class="cat">GRC</span><span class="aka">IR</span></div>
+    <div class="def">
+      <p class="plain">The planned steps a team follows when a security problem happens: prepare, detect it, contain it, fix it and learn from it.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A fire drill. Everyone knows the exits before the alarm goes off.</div>
+        <div><b>In real tech</b>When an employee clicks a phishing link, the team disconnects the laptop, resets the password, checks what was touched and writes up lessons learned.</div>
+      </div>
+      <p class="rel">Related: <a href="#phishing">Phishing</a>, <a href="#root-cause-analysis">Root cause analysis</a></p>
     </div>
   </article>
 
@@ -1065,6 +1162,18 @@
     </div>
   </article>
 
+  <article class="entry" id="iso-27001" data-cat="grc">
+    <div class="term"><h2>ISO 27001</h2><span class="cat">GRC</span><span class="aka">ISO/IEC 27001</span></div>
+    <div class="def">
+      <p class="plain">An international standard for building and running an information security management system. Organizations can be certified against it by an outside auditor.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A recipe book plus a kitchen inspection: it lists what a well-run kitchen does, and certification proves yours does it.</div>
+        <div><b>In real tech</b>A software company earns ISO 27001 certification so customers in other countries trust how it protects their data.</div>
+      </div>
+      <p class="rel">Related: <a href="#nist-csf">NIST CSF</a>, <a href="#soc-2">SOC 2</a>, <a href="#audit">Audit</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="iterative-design" data-cat="process">
     <div class="term"><h2>Iterative design</h2><span class="cat">Process</span></div>
     <div class="def">
@@ -1113,6 +1222,18 @@
     </div>
   </article>
 
+  <article class="entry" id="least-privilege" data-cat="grc">
+    <div class="term"><h2>Least privilege</h2><span class="cat">GRC</span><span class="aka">Principle of least privilege</span></div>
+    <div class="def">
+      <p class="plain">Giving people and systems only the access they need to do their job, and nothing more.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A hotel key card that opens your room and the gym, not every room on the floor.</div>
+        <div><b>In real tech</b>In my Agents with Guardrails project, the code reviewer can only read files and the email agent can draft but never send.</div>
+      </div>
+      <p class="rel">Related: <a href="#control">Control</a>, <a href="#guardrail">Guardrail</a>, <a href="#subagent">Subagent</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="material-design" data-cat="design">
     <div class="term"><h2>Material Design</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -1134,6 +1255,18 @@
         <div><b>In real tech</b>People expect the logo in the top-left to take them to the home page, because most sites work that way.</div>
       </div>
       <p class="rel">Related: <a href="#intuitive-design">Intuitive design</a>, <a href="#design-patterns">Design patterns</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="mfa" data-cat="grc">
+    <div class="term"><h2>MFA</h2><span class="cat">GRC</span><span class="aka">Multi-factor authentication</span></div>
+    <div class="def">
+      <p class="plain">Signing in with two or more kinds of proof, like a password plus a code from your phone.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A door with a key lock and a keypad. Stealing the key isn't enough.</div>
+        <div><b>In real tech</b>Even if someone steals your password in a phishing scam, they still can't sign in without the code on your phone.</div>
+      </div>
+      <p class="rel">Related: <a href="#phishing">Phishing</a>, <a href="#control">Control</a></p>
     </div>
   </article>
 
@@ -1209,6 +1342,18 @@
     </div>
   </article>
 
+  <article class="entry" id="nist-csf" data-cat="grc">
+    <div class="term"><h2>NIST CSF</h2><span class="cat">GRC</span><span class="aka">NIST Cybersecurity Framework</span></div>
+    <div class="def">
+      <p class="plain">A free framework from the U.S. National Institute of Standards and Technology that helps organizations manage cybersecurity risk. Version 2.0 has six functions: Govern, Identify, Protect, Detect, Respond and Recover.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A checklist for keeping a home safe: decide who's in charge, know what you own, lock up, watch for trouble, react fast and repair.</div>
+        <div><b>In real tech</b>A small business uses the framework to see which areas it's strong in and where it has gaps.</div>
+      </div>
+      <p class="rel">Related: <a href="#iso-27001">ISO 27001</a>, <a href="#risk-assessment">Risk assessment</a>, <a href="#grc">GRC</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="onboarding" data-cat="design">
     <div class="term"><h2>Onboarding</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -1245,6 +1390,18 @@
     </div>
   </article>
 
+  <article class="entry" id="pci-dss" data-cat="grc">
+    <div class="term"><h2>PCI DSS</h2><span class="cat">GRC</span><span class="aka">Payment Card Industry Data Security Standard</span></div>
+    <div class="def">
+      <p class="plain">Security rules that any organization storing, processing or sending credit card data must follow. It's set by the card industry, not by a government.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A store agreeing to the card companies' rules in exchange for being allowed to take their cards.</div>
+        <div><b>In real tech</b>An online shop uses a payment provider so card numbers never touch its own servers, which shrinks how much of PCI DSS it has to handle.</div>
+      </div>
+      <p class="rel">Related: <a href="#compliance">Compliance</a>, <a href="#audit">Audit</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="persona" data-cat="design">
     <div class="term"><h2>Persona</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -1254,6 +1411,30 @@
         <div><b>In real tech</b>'Maya, 24, career changer, studies at night on her phone.' Personas should come from real research, not guesses.</div>
       </div>
       <p class="rel">Related: <a href="#empathy-map">Empathy map</a>, <a href="#end-user">End user</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="phishing" data-cat="grc">
+    <div class="term"><h2>Phishing</h2><span class="cat">GRC</span></div>
+    <div class="def">
+      <p class="plain">A scam message, often an email or text, that tricks people into clicking a bad link, giving up a password or sending money.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A stranger dressed as a delivery driver asking for your house key.</div>
+        <div><b>In real tech</b>An email says your account is locked and links to a fake login page. My TrustLens project points out warning signs in links like that.</div>
+      </div>
+      <p class="rel">Related: <a href="#mfa">MFA</a>, <a href="#incident-response">Incident response</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="policy" data-cat="grc">
+    <div class="term"><h2>Policy</h2><span class="cat">GRC</span><span class="aka">Policy, standard and procedure</span></div>
+    <div class="def">
+      <p class="plain">A policy is a high-level rule that says what must happen and why. A standard sets the specific requirement, and a procedure lists the steps to follow.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Policy: everyone wears a seatbelt. Standard: it must be a three-point belt. Procedure: buckle it before you start the car.</div>
+        <div><b>In real tech</b>Policy: all accounts must be protected. Standard: use MFA and passwords of at least 14 characters. Procedure: how to turn on MFA, step by step.</div>
+      </div>
+      <p class="rel">Related: <a href="#grc">GRC</a>, <a href="#control">Control</a>, <a href="#mfa">MFA</a></p>
     </div>
   </article>
 
@@ -1353,6 +1534,18 @@
     </div>
   </article>
 
+  <article class="entry" id="residual-risk" data-cat="grc">
+    <div class="term"><h2>Residual risk</h2><span class="cat">GRC</span></div>
+    <div class="def">
+      <p class="plain">The risk that's still left after controls are in place. It's never zero.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Wearing a helmet on a bike lowers the danger, but you can still fall.</div>
+        <div><b>In real tech</b>After adding MFA, the risk of account takeover is much lower. Leaders then decide whether what remains is acceptable.</div>
+      </div>
+      <p class="rel">Related: <a href="#risk-appetite">Risk appetite</a>, <a href="#control">Control</a></p>
+    </div>
+  </article>
+
   <article class="entry" id="responsive-design" data-cat="design">
     <div class="term"><h2>Responsive design</h2><span class="cat">Design</span></div>
     <div class="def">
@@ -1362,6 +1555,54 @@
         <div><b>In real tech</b>A three-column layout on a laptop that stacks into one column on a phone. In CSS this is often done with media queries.</div>
       </div>
       <p class="rel">Related: <a href="#grid-system">Grid system</a>, <a href="#css">CSS</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="risk-appetite" data-cat="grc">
+    <div class="term"><h2>Risk appetite</h2><span class="cat">GRC</span><span class="aka">Risk tolerance</span></div>
+    <div class="def">
+      <p class="plain">How much risk an organization is willing to accept to reach its goals.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Two investors: one only wants savings bonds, the other is fine with riskier stocks for a bigger payoff.</div>
+        <div><b>In real tech</b>A hospital has a very low appetite for risks to patient data. A startup may accept more risk to launch faster.</div>
+      </div>
+      <p class="rel">Related: <a href="#residual-risk">Residual risk</a>, <a href="#risk-register">Risk register</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="risk-assessment" data-cat="grc">
+    <div class="term"><h2>Risk assessment</h2><span class="cat">GRC</span></div>
+    <div class="def">
+      <p class="plain">Finding what could go wrong, then rating how likely it is and how much harm it would cause, so the biggest risks get attention first.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Checking the weather, the road and your tires before a long drive.</div>
+        <div><b>In real tech</b>A team rates a lost laptop as likely and high-impact, so it requires disk encryption on every laptop. The usual responses are to reduce, transfer, avoid or accept a risk.</div>
+      </div>
+      <p class="rel">Related: <a href="#risk-register">Risk register</a>, <a href="#control">Control</a>, <a href="#nist-csf">NIST CSF</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="risk-register" data-cat="grc">
+    <div class="term"><h2>Risk register</h2><span class="cat">GRC</span></div>
+    <div class="def">
+      <p class="plain">A list of an organization's risks, with each one's likelihood, impact, owner and plan to handle it.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A to-do list for worries: what could go wrong, how bad it would be, who's handling it and what they're doing.</div>
+        <div><b>In real tech</b>One row might read: phishing, likely, high impact, owner IT manager, plan: training and MFA.</div>
+      </div>
+      <p class="rel">Related: <a href="#risk-assessment">Risk assessment</a>, <a href="#risk-appetite">Risk appetite</a>, <a href="#grc">GRC</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="root-cause-analysis" data-cat="grc">
+    <div class="term"><h2>Root cause analysis</h2><span class="cat">GRC</span><span class="aka">RCA</span></div>
+    <div class="def">
+      <p class="plain">Digging past the symptom of a problem to find what really caused it, so it doesn't keep happening.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Mopping the floor every day versus fixing the leaky pipe.</div>
+        <div><b>In real tech</b>Asking "why?" five times is a common method. My Follow Thru project for Medline was about helping teams follow incidents through to the real cause.</div>
+      </div>
+      <p class="rel">Related: <a href="#incident-response">Incident response</a>, <a href="#problem-statement">Problem statement</a></p>
     </div>
   </article>
 
@@ -1386,6 +1627,18 @@
         <div><b>In real tech</b>It only runs on Mac. Many teams switched to Figma because it runs in the browser.</div>
       </div>
       <p class="rel">Related: <a href="#figma">Figma</a>, <a href="#adobe-xd">Adobe XD</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="soc-2" data-cat="grc">
+    <div class="term"><h2>SOC 2</h2><span class="cat">GRC</span><span class="aka">System and Organization Controls 2</span></div>
+    <div class="def">
+      <p class="plain">An audit report that shows how well a service company protects customer data, based on criteria for security, availability, processing integrity, confidentiality and privacy.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>A report card from an outside teacher, not one you grade yourself.</div>
+        <div><b>In real tech</b>Before a company signs up for a cloud tool, it asks the vendor for its SOC 2 report. A Type II report shows the controls worked over a period of months.</div>
+      </div>
+      <p class="rel">Related: <a href="#audit">Audit</a>, <a href="#third-party-risk">Third-party risk</a>, <a href="#iso-27001">ISO 27001</a></p>
     </div>
   </article>
 
@@ -1519,6 +1772,18 @@
         <div><b>In real tech</b>Mapping each step of paying a bill online to find where people get stuck.</div>
       </div>
       <p class="rel">Related: <a href="#user-flow">User flow</a>, <a href="#usability">Usability</a></p>
+    </div>
+  </article>
+
+  <article class="entry" id="third-party-risk" data-cat="grc">
+    <div class="term"><h2>Third-party risk</h2><span class="cat">GRC</span><span class="aka">Vendor risk</span></div>
+    <div class="def">
+      <p class="plain">The risk that comes from outside companies you rely on, like software providers or contractors, who may handle your data or systems.</p>
+      <div class="ex">
+        <div><b>Think of it like</b>Giving a neighbor your spare key. You trust them, but their safety habits now affect your house too.</div>
+        <div><b>In real tech</b>Before using a new vendor, a GRC team sends a security questionnaire and reviews its SOC 2 report.</div>
+      </div>
+      <p class="rel">Related: <a href="#soc-2">SOC 2</a>, <a href="#risk-assessment">Risk assessment</a></p>
     </div>
   </article>
 
