@@ -1,6 +1,6 @@
 # The Clarity Tool
 
-**Project 02 — Briana Heredia, Creative AI Technologist**
+**Project 02 — Briana Heredia, GRC & Cybersecurity**
 
 For when everything feels like too much. When you're overwhelmed, the problem usually isn't how much there is. It's that everything feels **equally urgent and all mixed together**. The Clarity Tool walks you through four steps, one screen at a time:
 
