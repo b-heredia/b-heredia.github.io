@@ -1,6 +1,6 @@
 # Briana Heredia — Portfolio
 
-**Creative AI Technologist. Imagination is the input.**
+**Governance, Risk & Compliance (GRC). My journey may be unconventional, but my ambition is intentional.**
 
 🔗 **Live site:** [b-heredia.github.io](https://b-heredia.github.io/)
 
@@ -8,7 +8,7 @@
 
 ## About Me
 
-Machines are built to predict. I'm interested in what they can't. I design and build with artificial intelligence, treating it as a creative material to question, shape and push past the obvious.
+Building a career at the intersection of technology, cybersecurity, risk management and governance. Passionate about understanding how organizations navigate technology, strengthen security and build trust.
 
 I don't treat AI as a shortcut. I see it as a collaboration: fast, tireless, and dependent on the questions it's given. My work is about asking better ones.
 
@@ -19,7 +19,7 @@ I'm currently in the [i.c.stars](https://www.icstars.org/) internship program in
 | **Practice** | Wireframes, prototypes and AI-assisted design: interfaces and experiments that make machine intelligence useful, legible and a little unexpected. Google UX Design Professional Certificate (2021). |
 | **Tools** | Claude, Claude Code, ChatGPT, Grok, Visual Studio Code, GitHub, Canva |
 | **Approach** | Human-centered thinking first. Research, then experiment. Question the default output, and keep the human decision in the loop. |
-| **Exploring** | Creative AI and prompting, AI literacy, AI-assisted workflows, HTML and CSS, UX/UI and interaction design in Figma, Framer |
+| **Exploring** | Governance, risk and compliance (GRC): how organizations manage technology risk, strengthen security and build trust |
 
 **Principles:** Human before technology · Clarity over complexity · Purpose over hype · Ethics by design · Curiosity over certainty · Empower, don't replace
 
