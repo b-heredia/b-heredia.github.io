@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor Risk Assessment — Briana Heredia</title>
+<meta name="description" content="Case study: a vendor (third-party) risk assessment for a made-up dental office. Nine vendors tiered by risk, checked against a 10-question review, with gaps, fixes and a map to NIST CSF 2.0 and HIPAA.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23111%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Helvetica%20Neue%2CHelvetica%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2236%22%20letter-spacing%3D%22-2.5%22%20fill%3D%22%23fff%22%3Eb/h%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .vr-wrap { grid-column: 1 / 13; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 3px solid var(--ink); }
+  .vr-table { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .vr-table th, .vr-table td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--ink); }
+  .vr-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .vr-sub { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .vr-t1 { display:inline-block; padding: 1px 7px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .vr-t2 { display:inline-block; padding: 1px 7px; background: #cfcfcf; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .vr-t3 { display:inline-block; padding: 0 6px; border: 1px solid var(--ink); font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .vr-note { grid-column: 1 / 13; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Main" class="site-nav" id="site-nav">
+  <a class="brand" href="/"><strong>Briana Heredia</strong><span class="nav-sub"> — GRC &amp; Cybersecurity</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+  <ul id="nav-list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/leadership/">Leadership</a></li>
+    <li><a href="/business/">Business</a></li>
+    <li><a href="/technology/">Technology</a></li>
+    <li><a href="/career/">Career</a></li>
+    <li><a href="/wellness/">Wellness</a></li>
+    <li><a href="/projects/" aria-current="page">Projects</a></li>
+    <li><a href="/resume/">Résumé</a></li>
+    <li><a href="/plain-words/">Plain Words</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="page-head hero grid">
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="20" y1="0" x2="56" y2="100"/><line x1="70" y1="0" x2="100" y2="64"/>
+  </svg>
+  <p class="kicker">Case study · Project 10 · A practice third-party risk review for the same made-up dental office.</p>
+  <h1 class="giant" aria-label="Vendor Risk" style="font-size:min(var(--giant), calc(72vw / 4.6))"><span aria-hidden="true">Vendor</span><span aria-hidden="true">Risk</span></h1>
+  <p class="lede">Maple Street Dental relies on nine outside companies, and several of them hold patient information. This assessment sorts them by risk, checks each one against the same 10 questions, and lists the fixes, mapped to the NIST Cybersecurity Framework 2.0 and HIPAA.</p>
+</header>
+
+<section class="grid block part" aria-labelledby="vr-glance">
+  <h2 class="sr-only" id="vr-glance">At a glance</h2>
+  <div class="stats">
+    <p class="stat"><b>9</b><span>vendors reviewed, from the practice software to the cleaners</span></p>
+    <p class="stat"><b>4</b><span>Tier 1 vendors that hold patient data or control the office systems</span></p>
+    <p class="stat"><b>2</b><span>stop-and-fix gaps: a missing BAA and a shared admin login</span></p>
+  </div>
+  <div style="grid-column:1/13" class="btn-row">
+    <a class="btn solid" href="#vr-table-title">See the vendor review</a>
+    <a class="btn" href="/risk-register/">The risk register it builds on</a>
+    <a class="btn" href="/projects/#vendor-risk">Back to all projects</a>
+  </div>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-over">
+  <p class="sec-label">01 — Overview</p>
+  <h2 class="part-title" id="vr-over">Why vendors</h2>
+  <article class="entry story">
+    <p class="when">The scenario</p>
+    <h3>The office's risk doesn't stop at its door</h3>
+    <div class="body">
+<p>Maple Street Dental is made up for practice, and so are the vendor details below. It is the same 12-person office from my <a href="/risk-register/">risk register</a>, where a breach at the software vendor (R-08) was one of the risks that could only be shared, not removed.</p>
+<p>A small office can't control how another company runs its security. What it can control is which vendors it uses, what it asks of them, what the contract says, and how often it checks. That is <a href="/plain-words/#third-party-risk">third-party risk</a> management.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">The method</p>
+    <h3>Inventory, tier, review, fix</h3>
+    <div class="body">
+<ol><li>List every outside company the office relies on.</li><li>Sort each into a tier based on what it can reach: <b>Tier 1</b> holds patient data or controls office systems; <b>Tier 2</b> touches some sensitive data or has limited access; <b>Tier 3</b> has no data access.</li><li>Check every vendor against the same 10 questions, with Tier 1 reviewed every year.</li><li>Record each gap, the fix and who owns it, and fix the most serious first.</li></ol>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-q">
+  <p class="sec-label">02 — The questions</p>
+  <h2 class="part-title" id="vr-q">The 10-question review</h2>
+  <article class="entry story">
+    <p class="when">Asked of every vendor</p>
+    <h3>Same questions, every time</h3>
+    <div class="body">
+<ol><li>Does the vendor handle patient health information? If so, is a Business Associate Agreement (BAA) signed?</li><li>Does the vendor have a recent independent security review, such as a SOC 2 Type II report or PCI DSS attestation?</li><li>Is MFA required on every account the vendor uses to reach our systems or data?</li><li>Does each vendor person have their own account, rather than a shared login?</li><li>Is our data encrypted in transit and at rest?</li><li>Is remote access started by us and limited to when it is needed?</li><li>Does the contract say how fast the vendor must tell us about a breach?</li><li>Does the contract say our data is returned and deleted when we leave, with proof?</li><li>Who at the office owns this vendor relationship?</li><li>When was this vendor last reviewed, and when is the next review due?</li></ol>
+<p>Asking the same questions every time makes vendors easy to compare, and makes it obvious when an answer is missing.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-table-title">
+  <p class="sec-label">03 — The review</p>
+  <h2 class="part-title" id="vr-table-title">All 9 vendors</h2>
+  <div class="vr-wrap" tabindex="0" role="region" aria-labelledby="vr-table-title">
+    <table class="vr-table">
+      <thead><tr><th scope="col">ID</th><th scope="col">Vendor</th><th scope="col">Data and access</th><th scope="col">Tier</th><th scope="col">What the review found</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+<tr><th scope="row" style="white-space:nowrap">V-01</th><td><b>Practice management software</b><span class="vr-sub">Cloud software that holds every patient record and the schedule</span></td><td>All patient health information (PHI)<span class="vr-sub">Staff sign in; vendor runs the servers</span></td><td><span class="vr-t1">Tier 1</span></td><td>BAA signed. SOC 2 Type II report on file, but it is 16 months old.</td><td>Ask for the current SOC 2 report and add a yearly reminder to request it.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-02</th><td><b>IT support company</b><span class="vr-sub">Outside company that manages the office computers and network</span></td><td>Can see anything on the office computers<span class="vr-sub">Remote admin access to every PC</span></td><td><span class="vr-t1">Tier 1</span></td><td>BAA signed. All technicians share one admin account, with no MFA.</td><td>Stop and fix: named accounts for each technician, MFA on all of them, and an access log the office can review.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-03</th><td><b>Email and office suite</b><span class="vr-sub">Email, calendars and shared files for staff</span></td><td>PHI in emails and attachments<span class="vr-sub">Staff accounts</span></td><td><span class="vr-t1">Tier 1</span></td><td>BAA signed. MFA available and on for all staff. Encryption in transit and at rest.</td><td>No gaps. Review again next year.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-04</th><td><b>Cloud backup service</b><span class="vr-sub">Nightly copies of the practice data</span></td><td>A full copy of all PHI<span class="vr-sub">Automated backup connection</span></td><td><span class="vr-t1">Tier 1</span></td><td>BAA signed. Encrypted backups. The contract does not say what happens to the data when the office leaves.</td><td>Add a clause requiring the data to be returned and deleted, with written proof, at contract end.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-05</th><td><b>Dental imaging software</b><span class="vr-sub">X-ray software and its support team</span></td><td>Patient X-rays and names<span class="vr-sub">Remote support tool on the imaging PC</span></td><td><span class="vr-t2">Tier 2</span></td><td>BAA signed. The remote support tool is always on, so the vendor can connect at any time.</td><td>Switch to on-request access: staff start each support session, and it ends when the call ends.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-06</th><td><b>Appointment reminder texts</b><span class="vr-sub">Sends text reminders to patients</span></td><td>Patient names, phone numbers and appointment times (PHI)<span class="vr-sub">Nightly upload of the schedule</span></td><td><span class="vr-t2">Tier 2</span></td><td>No BAA signed, even though the service receives PHI.</td><td>Stop and fix: sign a BAA before sending more patient data, or pause the service until one is in place.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-07</th><td><b>Card payment processor</b><span class="vr-sub">Runs the card terminal at the front desk</span></td><td>Card numbers (not health information)<span class="vr-sub">Payment terminal only</span></td><td><span class="vr-t2">Tier 2</span></td><td>PCI DSS attestation on file. Card data is encrypted at the terminal, so it never touches the office computers. Payment processing alone does not make a vendor a HIPAA business associate.</td><td>No gaps. Check the attestation is current each year.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-08</th><td><b>Document shredding company</b><span class="vr-sub">Collects and destroys paper records</span></td><td>Old paper charts and forms (PHI)<span class="vr-sub">Picks up locked bins on site</span></td><td><span class="vr-t2">Tier 2</span></td><td>BAA signed. No certificate of destruction is given after pickups.</td><td>Require a certificate of destruction for every pickup and keep it on file.</td></tr>
+<tr><th scope="row" style="white-space:nowrap">V-09</th><td><b>Office cleaning service</b><span class="vr-sub">After-hours cleaning</span></td><td>None directly<span class="vr-sub">Keys and an alarm code after hours</span></td><td><span class="vr-t3">Tier 3</span></td><td>Cleaners work after hours with keys. Screens lock when idle and paper charts are kept in locked cabinets.</td><td>No gaps. Change the alarm code if the cleaning company changes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="vr-note">Vendors are described by what they do, not by real company names. On a small screen, scroll the table sideways.</p>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-first">
+  <p class="sec-label">04 — Priorities</p>
+  <h2 class="part-title" id="vr-first">What to fix first</h2>
+  <article class="entry story">
+    <p class="when">Stop and fix</p>
+    <h3>A missing BAA and a shared admin login</h3>
+    <div class="body">
+<p><b>Reminder texts (V-06):</b> the service receives patient names and appointment times but has no Business Associate Agreement. Under <a href="/plain-words/#hipaa">HIPAA</a>, a vendor that handles patient information for the office needs one. Sign it, or pause the service until it is signed.</p>
+<p><b>IT support (V-02):</b> every technician signs in with one shared admin account and no <a href="/plain-words/#mfa">MFA</a>. If that password leaks, someone can control every computer in the office, and no one can tell which technician did what. Give each technician a named account with MFA, following <a href="/plain-words/#least-privilege">least privilege</a>.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Next</p>
+    <h3>Tighten access and contracts</h3>
+    <div class="body">
+<ul><li>Switch the imaging vendor's remote support to sessions the office starts (V-05).</li><li>Add a return-and-delete clause to the backup contract (V-04).</li><li>Get the current SOC 2 report from the practice software vendor (V-01).</li><li>Ask for a certificate of destruction after every shredding pickup (V-08).</li></ul>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Ongoing</p>
+    <h3>Review on a schedule</h3>
+    <div class="body">
+<p>Tier 1 vendors are reviewed every year, Tier 2 every two years, and Tier 3 when something changes. A new vendor gets the same 10 questions before it receives any patient data.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-map">
+  <p class="sec-label">05 — Frameworks</p>
+  <h2 class="part-title" id="vr-map">How it maps</h2>
+  <article class="entry story">
+    <p class="when">NIST CSF 2.0</p>
+    <h3>Govern: supply chain risk management</h3>
+    <div class="body">
+<p>This assessment sits in the Govern function's supply chain category (GV.SC) of the <a href="/plain-words/#nist-csf">NIST Cybersecurity Framework 2.0</a>:</p>
+<ul><li><b>Know and rank suppliers by how critical they are:</b> the inventory and tiers.</li><li><b>Put security requirements in contracts:</b> the BAA, breach notice and return-and-delete clauses.</li><li><b>Check suppliers before and during the relationship:</b> the 10-question review and the review schedule.</li><li><b>Plan for the end of a relationship:</b> getting data back and deleted when a vendor is replaced.</li></ul>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">HIPAA and PCI DSS</p>
+    <h3>Which rules apply to which vendor</h3>
+    <div class="body">
+<p>Vendors that handle patient information for the office need a BAA: the practice software, IT support, email, backups, imaging, reminder texts and shredding. The card processor is checked against <a href="/plain-words/#pci-dss">PCI DSS</a> instead, because processing payments alone doesn't make a company a business associate.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">Connected work</p>
+    <h3>Part of one program</h3>
+    <div class="body">
+<p>The <a href="/risk-register/">risk register</a> names vendor breach as a risk (R-08). The <a href="/ai-use-policy/">AI use policy</a> requires a BAA before any AI tool sees patient details. This review is how the office checks that those rules hold for every outside company it uses.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="vr-learn">
+  <p class="sec-label">06 — Takeaways</p>
+  <h2 class="part-title" id="vr-learn">What this shows</h2>
+  <div class="takeaway">
+    <h3>Lessons from the review</h3>
+    <ul>
+      <li>The biggest vendor risks are often simple: a missing agreement, a shared password, a door left open for remote access.</li>
+      <li>Tiering keeps the work manageable. A small office can't review every vendor deeply, so it starts with the ones that hold patient data.</li>
+      <li>Contracts are controls. What a vendor promises in writing, about breaches and about deleting data, is often the office's only leverage.</li>
+      <li>A vendor review is never finished. It has to repeat on a schedule, because vendors and their access change.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Briana Heredia · <a href="mailto:bheredia@icstars.org">bheredia@icstars.org</a> · <a href="https://www.linkedin.com/in/brianaheredia/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/b-heredia" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a><br>Imagined by a human. Set on a 12-column grid.</p>
+  <span class="mark" aria-label="BH monogram">b/h</span>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('site-nav');
+  var btn = nav.querySelector('.menu-btn');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
