@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Use Policy — Briana Heredia</title>
+<meta name="description" content="Case study: a sample AI use policy for a made-up dental office, covering approved tools, patient information under HIPAA, human review and reporting, mapped to the risk register and NIST CSF 2.0.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23111%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Helvetica%20Neue%2CHelvetica%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2236%22%20letter-spacing%3D%22-2.5%22%20fill%3D%22%23fff%22%3Eb/h%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .pol { grid-column: 4 / 11; border-top: 3px solid var(--ink); }
+  .pol-sec { display: grid; grid-template-columns: 3.2em 1fr; gap: 0 16px; padding: 18px 0; border-bottom: 1px solid var(--ink); font-size: 17px; line-height: 1.55; }
+  .pol-sec > b { font-size: 13px; padding-top: 4px; }
+  .pol-sec h3 { font-size: 20px; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .pol-sec ul { padding-left: 1.1em; }
+  .pol-sec li + li { margin-top: 4px; }
+  .pol-meta { grid-column: 4 / 11; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .pol-dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pol-dodont h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .map { grid-column: 4 / 11; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; border-top: 3px solid var(--ink); }
+  .map th, .map td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); }
+  .map thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  @media (max-width: 860px) { .pol, .pol-meta, .map { grid-column: 1 / 13; } .pol-dodont { grid-template-columns: 1fr; } .pol-sec { grid-template-columns: 2.4em 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Main" class="site-nav" id="site-nav">
+  <a class="brand" href="/"><strong>Briana Heredia</strong><span class="nav-sub"> — GRC &amp; Cybersecurity</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+  <ul id="nav-list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/leadership/">Leadership</a></li>
+    <li><a href="/business/">Business</a></li>
+    <li><a href="/technology/">Technology</a></li>
+    <li><a href="/career/">Career</a></li>
+    <li><a href="/wellness/">Wellness</a></li>
+    <li><a href="/projects/" aria-current="page">Projects</a></li>
+    <li><a href="/resume/">Résumé</a></li>
+    <li><a href="/plain-words/">Plain Words</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+<header class="page-head hero grid">
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="20" y1="0" x2="56" y2="100"/><line x1="70" y1="0" x2="100" y2="64"/>
+  </svg>
+  <p class="kicker">Case study · Project 09 · A sample policy for the same made-up dental office.</p>
+  <h1 class="giant" aria-label="AI Use Policy" style="font-size:min(var(--giant), calc(72vw / 4.2))"><span aria-hidden="true">AI Use</span><span aria-hidden="true">Policy</span></h1>
+  <p class="lede">The governance half of GRC. The <a href="/risk-register/">risk register</a> found what could go wrong at Maple Street Dental. This policy sets the rules for one fast-growing risk: staff using AI tools with patient information.</p>
+</header>
+
+<section class="grid block part" aria-labelledby="pol-glance">
+  <h2 class="sr-only" id="pol-glance">At a glance</h2>
+  <div class="stats">
+    <p class="stat"><b>8</b><span>short sections that fit on one page</span></p>
+    <p class="stat"><b>1</b><span>rule above all: no patient information in a tool without a BAA</span></p>
+    <p class="stat"><b>100%</b><span>of AI output reviewed by a person before it's used</span></p>
+  </div>
+  <div style="grid-column:1/13" class="btn-row">
+    <a class="btn solid" href="#pol-text">Read the policy</a>
+    <a class="btn" href="/projects/#ai-use-policy">Back to all projects</a>
+  </div>
+</section>
+
+<section class="grid block part" aria-labelledby="pol-why">
+  <p class="sec-label">01 — Why</p>
+  <h2 class="part-title" id="pol-why">Why this policy</h2>
+  <article class="entry story">
+    <p class="when">The gap</p>
+    <h3>Helpful tools, easy mistakes</h3>
+    <div class="body">
+<p>AI writing tools are easy to reach and genuinely useful at a front desk. They also make it easy to paste a patient's details into a service the office has no agreement with. Under HIPAA, that can count as a privacy breach.</p>
+<p>The register already flagged related risks: patient information sent to the wrong place (R-09) and a breach at an outside vendor (R-08). A clear policy is the first control for both, because a technical fix can't cover every tool a person might open in a browser.</p>
+    </div>
+  </article>
+  <article class="entry story">
+    <p class="when">The approach</p>
+    <h3>Short, plain and specific</h3>
+    <div class="body">
+<p>A policy only works if people read it. This one fits on a page, uses plain words, and gives clear examples of what is and isn't allowed. It follows the usual split: the <a href="/plain-words/#policy">policy</a> says what must happen and why, and the office's procedures say how.</p>
+    </div>
+  </article>
+</section>
+
+<section class="grid block part" aria-labelledby="pol-text">
+  <p class="sec-label">02 — The policy</p>
+  <h2 class="part-title" id="pol-text">The policy</h2>
+  <p class="pol-meta">Maple Street Dental · AI Use Policy · Sample for a made-up office · Owner: office manager · Reviewed yearly</p>
+  <div class="pol">
+    <div class="pol-sec"><b>01</b><div><h3>Purpose</h3><p>Staff may use AI tools to save time, as long as patient information stays protected and a person stays responsible for every decision.</p></div></div>
+    <div class="pol-sec"><b>02</b><div><h3>Who this covers</h3><p>Everyone who works at Maple Street Dental, including contractors and the IT vendor. It covers any AI tool: chatbots, writing assistants, and AI features built into other software.</p></div></div>
+    <div class="pol-sec"><b>03</b><div><h3>Approved tools</h3><ul><li>Use only AI tools on the approved list kept by the office manager.</li><li>A tool that will see patient information must be covered by a signed Business Associate Agreement (BAA), as <a href="/plain-words/#hipaa">HIPAA</a> requires.</li><li>To add a tool, ask the office manager. The IT vendor checks its security before it is approved.</li></ul></div></div>
+    <div class="pol-sec"><b>04</b><div><h3>What you can and can't do</h3><div class="pol-dodont"><div><h4>Allowed</h4><ul><li>Draft general emails, newsletters and website text.</li><li>Summarize public guidance, such as a new insurance rule.</li><li>Brainstorm ideas or rewrite text that holds no patient details.</li></ul></div><div><h4>Not allowed</h4><ul><li>Entering patient names, birth dates, X-rays, chart notes or insurance details into a tool without a BAA.</li><li>Entering card numbers, passwords or access codes into any AI tool.</li><li>Using AI to diagnose or choose a treatment.</li><li>Letting AI send anything to a patient before a person reviews it.</li></ul></div></div></div></div>
+    <div class="pol-sec"><b>05</b><div><h3>Human review</h3><p>A person checks every AI output before it is used. The person who uses it is responsible for it, the same as if they had written it.</p></div></div>
+    <div class="pol-sec"><b>06</b><div><h3>Being open with patients</h3><p>If patients talk to an automated system, such as a chatbot on the website, it must say that it is automated and offer a way to reach a person.</p></div></div>
+    <div class="pol-sec"><b>07</b><div><h3>Reporting mistakes</h3><p>If patient information goes into a tool that isn't approved, tell the office manager the same day. It is handled as a possible privacy incident, following the office's <a href="/plain-words/#incident-response">incident response</a> steps. Reporting quickly is expected and won't be punished.</p></div></div>
+    <div class="pol-sec"><b>08</b><div><h3>Training and review</h3><p>Staff get training on this policy when they're hired and every year after. The office manager reviews the policy every year, and whenever a new AI tool is added.</p></div></div>
+  </div>
+</section>
+
+<section class="grid block part" aria-labelledby="pol-map">
+  <p class="sec-label">03 — Connections</p>
+  <h2 class="part-title" id="pol-map">How it ties to the risks</h2>
+  <table class="map">
+    <thead><tr><th scope="col">Policy section</th><th scope="col">Risk it lowers</th><th scope="col">NIST CSF 2.0</th></tr></thead>
+    <tbody>
+      <tr><td>03 Approved tools</td><td>R-08 A breach at an outside vendor</td><td>Govern: supply chain risk</td></tr>
+      <tr><td>04 What you can and can't do</td><td>R-09 Patient information sent to the wrong place</td><td>Protect: data security</td></tr>
+      <tr><td>05 Human review</td><td>Wrong or made-up AI answers reaching patients</td><td>Govern: roles and responsibilities</td></tr>
+      <tr><td>07 Reporting mistakes</td><td>A privacy incident going unnoticed</td><td>Respond: incident management</td></tr>
+      <tr><td>01–08 The policy as a whole</td><td>Staff not knowing the rules</td><td>Govern: policy</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="grid block part" aria-labelledby="pol-learn">
+  <p class="sec-label">04 — Takeaways</p>
+  <h2 class="part-title" id="pol-learn">What this shows</h2>
+  <div class="takeaway">
+    <h3>Lessons from writing it</h3>
+    <ul>
+      <li>A risk register says what could go wrong. A policy turns that into rules people can follow.</li>
+      <li>Clear examples of allowed and not allowed do more than long definitions.</li>
+      <li>The same idea runs through <a href="/agents-with-guardrails/">Agents with Guardrails</a>: AI can help, but a person reviews the work and owns the result.</li>
+      <li>A policy needs an owner, training and a review date, or it goes out of date.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Briana Heredia · <a href="mailto:bheredia@icstars.org">bheredia@icstars.org</a> · <a href="https://www.linkedin.com/in/brianaheredia/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/b-heredia" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a><br>Imagined by a human. Set on a 12-column grid.</p>
+  <span class="mark" aria-label="BH monogram">b/h</span>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('site-nav');
+  var btn = nav.querySelector('.menu-btn');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
