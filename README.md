@@ -19,7 +19,7 @@ I'm currently in the [i.c.stars](https://www.icstars.org/) internship program in
 | **Practice** | Wireframes, prototypes and AI-assisted design: interfaces and experiments that make machine intelligence useful, legible and a little unexpected. Google UX Design Professional Certificate (2021). |
 | **Tools** | Claude, Claude Code, ChatGPT, Grok, Visual Studio Code, GitHub, Canva |
 | **Approach** | Human-centered thinking first. Research, then experiment. Question the default output, and keep the human decision in the loop. |
-| **Exploring** | Governance, risk and compliance (GRC): how organizations manage technology risk, strengthen security and build trust. Studying for CompTIA Tech+, with Security+ next |
+| **Exploring** | Governance, risk and compliance (GRC): how organizations manage technology risk, strengthen security and build trust. Starting CompTIA Tech+ in January 2027, with Security+ next |
 
 **Principles:** Human before technology · Clarity over complexity · Purpose over hype · Ethics by design · Curiosity over certainty · Empower, don't replace
 
